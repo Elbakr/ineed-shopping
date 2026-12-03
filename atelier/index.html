@@ -105,6 +105,9 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 60px}
 .idees{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .idees button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;color:var(--mute)}
 .idees button:hover{color:var(--ink)}
+/* Zones tactiles ≥ 44 px (scénario robot 03/12, iPhone SE/15) */
+.compte,.nouveau,.idees button,.taille button,#b-enligne,#b-adr{min-height:44px}
+.idees button{display:inline-flex;align-items:center}
 .adr{display:flex;gap:8px;margin-top:12px}.adr input{flex:1;min-width:0;background:#0d101a;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);font-size:15px}
 .adr button{background:var(--blue);border:0;border-radius:11px;padding:0 14px;color:#fff;font-weight:600;min-height:44px}
 .dom{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.dom li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0d101a;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:14px}
