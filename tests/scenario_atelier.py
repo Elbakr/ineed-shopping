@@ -71,6 +71,8 @@ async def jouer(pw, nom, cfg):
         if FN in u and r.request.method == 'POST':
             corps = json.loads(r.request.post_data or '{}')
             return await r.fulfill(status=200, content_type='application/json', body=json.dumps(rep(corps)))
+        if u.startswith('https://salon-test.ineed.shopping'):  # sous-domaine absent : simule l'échec TLS d'un vrai navigateur (le proxy de test répond 502)
+            return await r.abort()
         if '/auth/v1/authorize' in u:
             google['url'] = u
             return await r.fulfill(status=200, content_type='text/html', body='<p>google</p>')
@@ -130,7 +132,9 @@ async def jouer(pw, nom, cfg):
     # 10. vue visiteur (beau lien /p/<nom>)
     p2 = await ctx.new_page(); await p2.route('**/*', route)
     rsp = await p2.goto(BASE + '/p/salon-test', wait_until='networkidle')
-    await p2.wait_for_timeout(1500)
+    try: await p2.locator('iframe').first.wait_for(state='attached', timeout=6000)  # #5714 : sondage du sous-domaine (3 s max) avant affichage
+    except Exception: pass
+    await p2.wait_for_timeout(500)
     txt = await p2.evaluate("()=>document.body.innerText + [...document.querySelectorAll('iframe')].map(f=>f.srcdoc||'').join(' ')")
     p, p_old = p2, p
     await ecran('10 Vue visiteur /p/', 'Salon Test' in txt, f'HTTP {rsp.status}')
