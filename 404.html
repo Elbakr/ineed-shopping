@@ -37,6 +37,16 @@ window.addEventListener('message', (e) => { const m = e.data; if (m && m.ineed =
     const c = j.chantier;
     if (c?.id) id = c.id;
     if (!c?.html) { m.textContent = c ? 'Ce projet est encore en fabrication. Revenez dans un instant.' : 'Projet introuvable.'; return; }
+    // Décision cerveau #5714 (option C) : l'adresse publique d'un client est <nom>.ineed.shopping.
+    // Un ancien lien /p/<nom> y renvoie, seulement si le sous-domaine répond (sinon on affiche ici, comme avant).
+    if (slug && location.pathname.startsWith('/p/')) {
+      const dest = 'https://' + slug + '.ineed.shopping/';
+      const ok = await Promise.race([
+        fetch(dest, { mode: 'no-cors', cache: 'no-store' }).then(() => true, () => false),
+        new Promise((r) => setTimeout(() => r(false), 3000)),
+      ]);
+      if (ok) { location.replace(dest); return; }
+    }
     document.title = (c.plan?.nom || 'Projet') + ' — créé avec ineed.shopping';
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups allow-modals allow-downloads');

@@ -134,6 +134,11 @@ async def jouer(pw, nom, cfg):
     txt = await p2.evaluate("()=>document.body.innerText + [...document.querySelectorAll('iframe')].map(f=>f.srcdoc||'').join(' ')")
     p, p_old = p2, p
     await ecran('10 Vue visiteur /p/', 'Salon Test' in txt, f'HTTP {rsp.status}')
+    # 11. ancien lien /p/<nom> d'un site publié -> renvoi vers <nom>.ineed.shopping (décision #5714, option C)
+    await p2.goto(BASE + '/p/chez-test', wait_until='domcontentloaded')
+    try: await p2.wait_for_url('https://chez-test.ineed.shopping/**', timeout=8000); arrive = p2.url
+    except Exception: arrive = p2.url
+    await ecran('11 /p/ vers sous-domaine', arrive.startswith('https://chez-test.ineed.shopping'), arrive[:60])
     p = p_old
     await b.close()
     return res, erreurs

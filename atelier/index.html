@@ -482,7 +482,7 @@ $('#b-retouche').onclick = async () => {
 $('#consigne').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#b-retouche').click(); });
 document.querySelector('.taille').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.taille button').forEach((x) => x.classList.toggle('on', x === b)); $('#cadre').classList.toggle('tel', b.dataset.t === 'tel'); };
 let SLUG = '';
-const lienVoir = () => SLUG ? location.origin + '/p/' + SLUG : new URL('voir.html?id=' + ID, location.href).href;
+const lienVoir = () => SLUG ? 'https://' + SLUG + '.ineed.shopping/' : new URL('voir.html?id=' + ID, location.href).href; // #5714 : le sous-domaine, jamais /p/
 $('#b-ouvrir').onclick = () => window.open(lienVoir(), '_blank');
 $('#b-lien').onclick = async () => { try { await navigator.clipboard.writeText(lienVoir()); toast('Lien copié'); } catch { toast(lienVoir()); } };
 // J1-01 (bus 296) : « Mettre en ligne » montre l'adresse <nom>.ineed.shopping (publiée par l'usine en tiré) avec un bouton Copier.
