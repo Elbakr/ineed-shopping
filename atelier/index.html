@@ -14,7 +14,8 @@
 <meta name="theme-color" content="#06070b">
 <link rel="icon" href="../img/app-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#06070b;--card:#0e1018;--line:#1d2130;--ink:#f3f4f8;--mute:#9aa0b4;--blue:#2f5bff;--blue2:#5b7cff;--ok:#20c37a;--warn:#ffb020;--bad:#ff5a5f}
 *{box-sizing:border-box}
@@ -105,16 +106,21 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 60px}
 .fil div{font-size:13.5px;padding:9px 11px;border-radius:12px;background:#141827;color:var(--mute)}
 .fil div.moi{background:rgba(47,91,255,.15);color:var(--ink);justify-self:end;max-width:90%}
 .retouche{display:flex;gap:8px}
-.retouche input{flex:1;min-width:0;background:#0a0c13;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--ink);font:15px Inter;outline:0}
+.retouche input{flex:1;min-width:0;background:#0a0c13;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--ink);font:16px Inter,system-ui,sans-serif;outline:0}
 .retouche input:focus{border-color:var(--blue)}
 .retouche button{background:var(--blue);border:0;border-radius:11px;color:#fff;width:46px;font-size:18px}
 .idees{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .idees button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;color:var(--mute)}
 .idees button:hover{color:var(--ink)}
 /* Zones tactiles ≥ 44 px (scénario robot 03/12, iPhone SE/15) */
-.compte,.nouveau,.idees button,.taille button,#b-enligne,#b-adr{min-height:44px}
+.compte,.nouveau,.idees button,.taille button,#b-enligne,#b-adr,#b-partager,.lien,.exemples button,.dom li button,.logo{min-height:44px}
+/* Audit frictions 05/12 : texte d'exemple lisible (contraste ≥ 4,5), titre de vue qui reçoit le focus sans cadre, avis de connexion perdue */
+.ordre textarea::placeholder,.retouche input::placeholder,.adr input::placeholder{color:#8b91a6;opacity:1}
+[tabindex="-1"]:focus{outline:0}
+.idees button:disabled{opacity:.45;cursor:default}
+.reseau{background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.25);color:#ffd27a;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:16px 0 0}
 .idees button{display:inline-flex;align-items:center}
-.adr{display:flex;gap:8px;margin-top:12px}.adr input{flex:1;min-width:0;background:#0d101a;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);font-size:15px}
+.adr{display:flex;gap:8px;margin-top:12px}.adr input{flex:1;min-width:0;background:#0d101a;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);font-size:16px}
 .adr button{background:var(--blue);border:0;border-radius:11px;padding:0 14px;color:#fff;font-weight:600;min-height:44px}
 .dom{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.dom li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0d101a;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:14px}
 .dom li b{font-weight:600;word-break:break-all}.dom li span{color:var(--mute);font-size:12.5px}.dom li button{background:#141827;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-weight:600;font-size:13px;min-height:36px;white-space:nowrap}
@@ -148,10 +154,10 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 60px}
 .grille button:hover{border-color:#39415e}
 .grille b{font-size:15.5px}.grille span{color:var(--mute);font-size:13px}
 .vide{color:var(--mute);text-align:center;padding:40px 0}
-footer{text-align:center;color:#5c627a;font-size:12.5px;padding:20px}
+footer{text-align:center;color:#8a90a6;font-size:12.5px;padding:20px}footer a{display:inline-block;padding:14px 6px}
 @media (max-width:900px){.livre{grid-template-columns:1fr}.cadre{height:70vh}.atouts{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.top{padding:14px 16px}main{padding:4px 16px 40px}.hero{margin-top:3vh}.hero p{font-size:15.5px}.ordre .bas{flex-direction:column;align-items:stretch}.ordre small{text-align:center}.taille{display:none}}
-html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100%}.enligne .adr{display:flex;gap:8px;align-items:center;margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12)}.enligne .adr a{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;text-decoration:none;color:inherit}.enligne .adr button{flex:none}.enligne small{opacity:.7;display:block}.enligne .lien-discret{margin-top:10px;background:none;border:0;padding:6px 0;color:inherit;opacity:.75;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100%}.enligne .adr{display:flex;gap:8px;align-items:center;margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12)}.enligne .adr a{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;text-decoration:none;color:inherit}.enligne .adr{flex-wrap:wrap}.enligne .adr a{flex-basis:140px}.enligne .adr button{flex:none}.enligne small{opacity:.7;display:block}.enligne .lien-discret{margin-top:10px;background:none;border:0;padding:6px 0;color:inherit;opacity:.75;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
 </style>
 </head>
 <body>
@@ -166,10 +172,10 @@ html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100
       <h1>Dites-le.<br><em>L'atelier le fabrique.</em></h1>
       <p>Décrivez votre idée en une phrase. Quelques questions à toucher, puis votre application ou votre site arrive, fini et prêt à servir.</p>
       <div class="ordre">
-        <textarea id="ordre" maxlength="2000" placeholder="Ex. : une appli pour gérer les rendez-vous de mon salon de coiffure, avec la liste des clients et un rappel du jour"></textarea>
+        <textarea id="ordre" maxlength="2000" aria-label="Décrivez votre idée en une phrase" aria-describedby="err-ordre" placeholder="Ex. : une appli pour gérer les rendez-vous de mon salon de coiffure, avec la liste des clients et un rappel du jour"></textarea>
         <div class="bas"><small>Aucune connaissance technique. Rien à installer.</small><button class="cta" id="lancer">Lancer ✦</button></div>
       </div>
-      <div class="err" id="err-ordre"></div>
+      <div class="err" id="err-ordre" role="alert"></div>
       <div class="exemples" id="exemples"></div>
     </div>
     <div class="atouts">
@@ -184,7 +190,7 @@ html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100
   <section class="vue" id="v-questions">
     <div class="qbox">
       <p class="compris" id="compris"></p>
-      <div class="limite" id="limite" hidden></div>
+      <div class="limite" id="limite" role="status" hidden></div>
       <div class="points" id="points"></div>
       <h2 id="question"></h2>
       <div class="choix" id="choix"></div>
@@ -198,7 +204,8 @@ html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100
       <h2 id="fab-titre">L'atelier fabrique votre projet</h2>
       <p class="chrono" id="chrono">0 s</p>
       <ul class="etapes" id="etapes"></ul>
-      <div class="panne" id="panne"><span>Une étape a calé. Rien n'est perdu.</span><button class="cta" id="reprendre">Reprendre</button></div>
+      <div class="panne" id="panne" role="status"><span>Une étape a calé. Rien n'est perdu.</span><button class="cta" id="reprendre">Reprendre</button></div>
+      <p class="reseau" id="fab-reseau" role="status" hidden>Connexion internet perdue. L'atelier continue de son côté : cette page se remettra à jour toute seule dès que le réseau revient.</p>
       <p class="compris" style="margin-top:18px">Vous pouvez fermer cette page : votre projet continue et vous le retrouverez ici.</p>
     </div>
   </section>
@@ -224,20 +231,20 @@ html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100
           </div>
           <div class="enligne" id="enligne" hidden>
             <button class="plein" id="b-enligne">Mettre en ligne</button>
-            <div id="adr" hidden><p>Votre site est en ligne à cette adresse :</p><div class="adr"><a id="adr-lien" target="_blank" rel="noopener"></a><button id="b-adr">Copier</button></div><small>Il peut falloir une minute la toute première fois. Les messages laissés par vos visiteurs arrivent dans votre boîte e-mail (compte Google).</small><button class="lien-discret" id="b-retirer">Retirer du web</button></div>
+            <div id="adr" hidden><p>Votre site est en ligne à cette adresse :</p><div class="adr"><a id="adr-lien" target="_blank" rel="noopener"></a><button id="b-adr">Copier</button><button id="b-partager" hidden>Partager</button></div><small>Il peut falloir une minute la toute première fois. Les messages laissés par vos visiteurs arrivent dans votre boîte e-mail (compte Google).</small><button class="lien-discret" id="b-retirer">Retirer du web</button></div>
           </div>
         </div>
         <div class="bloc">
           <h3>Une retouche ?</h3>
           <p>Dites ce que vous voulez changer, l'atelier le fait.</p>
           <div class="fil" id="fil"></div>
-          <div class="retouche"><input id="consigne" maxlength="1500" placeholder="Ex. : ajoute un mode sombre"><button id="b-retouche" aria-label="Envoyer">➤</button></div>
+          <div class="retouche"><input id="consigne" maxlength="1500" aria-label="Votre retouche" placeholder="Ex. : ajoute un mode sombre"><button id="b-retouche" aria-label="Envoyer">➤</button></div>
           <div class="idees" id="idees"></div>
         </div>
         <div class="bloc" id="b-domaine">
           <h3>Votre propre adresse</h3>
           <p>Mettez ce projet en ligne sur un nom à vous, par exemple <b>darzellige.be</b>. Achat, mise en ligne et certificat de sécurité compris.</p>
-          <div class="adr"><input id="d-nom" maxlength="60" placeholder="Nom voulu" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="d-chercher">Chercher</button></div>
+          <div class="adr"><input id="d-nom" maxlength="60" aria-label="Nom d'adresse voulu" placeholder="Nom voulu" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="d-chercher">Chercher</button></div>
           <ul class="dom" id="d-liste"></ul>
           <div id="d-etat"></div>
         </div>
@@ -280,7 +287,7 @@ html,body{overflow-x:clip}.enligne{margin-top:14px}.enligne #b-enligne{width:100
   </section>
 </main>
 <footer>ineed.shopping — <a href="/confidentialite/" style="color:inherit">Confidentialité</a> — build by Uxlab.ai</footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const FN = 'https://nhukbglercraslszazan.supabase.co/functions/v1/ineed-atelier';
 const KEY = 'sb_publishable_Oroyu2rpfCBnjnPxrf6GBQ_dTgkisoB';
@@ -307,6 +314,7 @@ function connecter(apres) {
 }
 function retourGoogle() {
   const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error')) { history.replaceState(null, '', location.pathname); mem.del('atelier_apres'); setTimeout(() => toast('La connexion avec Google n’a pas abouti. Vous pouvez réessayer.'), 300); return false; }
   if (!h.get('access_token')) return false;
   let email = '';
   try { email = JSON.parse(atob(h.get('access_token').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch {}
@@ -319,17 +327,32 @@ async function appel(corps) {
   const t = await jeton();
   const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (t || KEY) }, body: JSON.stringify(corps) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
-  if (!r || !r.ok || j.erreur) { const e = new Error(j.erreur || 'Petit souci de connexion. Réessayez dans un instant.'); e.offre = !!j.offre; e.statut = r?.status; throw e; }
+  if (!r || !r.ok || j.erreur) { const e = new Error(humain(j.erreur, r?.status)); e.offre = !!j.offre; e.statut = r?.status; e.reseau = !r; throw e; }
   return j;
 }
-function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2400); }
-function vue(n) { document.querySelectorAll('.vue').forEach((v) => v.classList.toggle('on', v.id === 'v-' + n)); $('#nouveau').hidden = n === 'ordre'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+// Le serveur répond parfois par un mot de code (« connexion », « introuvable », « ordre »…) : on le traduit, le client ne voit jamais de jargon.
+const CODES = { connexion: 'Votre connexion a expiré. Reconnectez-vous avec Google.', introuvable: 'Ce projet est introuvable.', ordre: 'Décrivez votre idée en une phrase au moins.', consigne: 'Décrivez la retouche en quelques mots.', limite: 'Vous avez beaucoup utilisé l’atelier aujourd’hui. Revenez demain.' };
+function humain(code, statut) {
+  if (!code) return statut ? 'L’atelier ne répond pas pour le moment. Réessayez dans un instant.' : 'Petit souci de connexion. Réessayez dans un instant.';
+  code = String(code);
+  if (/\s/.test(code.trim())) return code; // une vraie phrase écrite pour le client
+  return CODES[code] || 'L’atelier ne répond pas pour le moment. Réessayez dans un instant.';
+}
+// Un message reste affiché le temps de le lire (2,4 s au moins, 8 s au plus, selon sa longueur).
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), Math.min(8000, Math.max(2400, String(t).length * 70))); }
+function vue(n) {
+  const avant = document.querySelector('.vue.on')?.id;
+  document.querySelectorAll('.vue').forEach((v) => v.classList.toggle('on', v.id === 'v-' + n)); $('#nouveau').hidden = n === 'ordre'; window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Lecteurs d'écran : à chaque changement d'écran, le titre du nouvel écran est annoncé.
+  if (avant !== 'v-' + n && n !== 'ordre') { const t = $('#v-' + n + ' h2, #v-' + n + ' h3'); if (t) { t.tabIndex = -1; try { t.focus({ preventScroll: true }); } catch {} } }
+}
 
 /* ---------- 1. ordre ---------- */
 const EX = ["Une appli de rendez-vous pour mon salon de coiffure", "Le site de mon restaurant avec le menu et les horaires", "Un quiz pour réviser le code de la route", "Un outil de devis pour mon entreprise de peinture", "Un suivi de mes dépenses du mois", "Une liste de courses partagée pour la famille"];
 $('#exemples').innerHTML = EX.map((e) => `<button>${esc(e)}</button>`).join('');
-$('#exemples').onclick = (e) => { if (e.target.tagName === 'BUTTON') { $('#ordre').value = e.target.textContent; $('#ordre').focus(); } };
+$('#exemples').onclick = (e) => { if (e.target.tagName === 'BUTTON') { $('#ordre').value = e.target.textContent; mem.set('atelier_brouillon', e.target.textContent); $('#ordre').focus(); } };
 let S = { ordre: '', cadrage: null, reponses: {}, i: 0 };
+$('#ordre').addEventListener('input', () => mem.set('atelier_brouillon', $('#ordre').value.slice(0, 2000)));
 $('#lancer').onclick = async () => {
   const ordre = $('#ordre').value.trim();
   $('#err-ordre').textContent = '';
@@ -376,11 +399,10 @@ function questions() {
 }
 function suivante() {
   if (suivante.verrou) return; suivante.verrou = true; setTimeout(() => { suivante.verrou = false; }, 400);
-  mem.set('atelier_q', S);
-  if (S.i < S.cadrage.questions.length - 1) { S.i++; questions(); } else fabriquer();
+  if (S.i < S.cadrage.questions.length - 1) { S.i++; mem.set('atelier_q', S); questions(); } else { mem.set('atelier_q', S); fabriquer(); }
 }
 $('#valider').onclick = () => { const q = S.cadrage.questions[S.i]; if (!(S.reponses[q.id] || []).length) S.reponses[q.id] = ['Choisis pour moi']; suivante(); };
-$('#retour').onclick = () => { if (S.i > 0) { S.i--; questions(); } else vue('ordre'); };
+$('#retour').onclick = () => { if (S.i > 0) { S.i--; mem.set('atelier_q', S); questions(); } else { if (!$('#ordre').value) $('#ordre').value = S.ordre || ''; vue('ordre'); } };
 
 /* ---------- 3. fabrication ---------- */
 const ETAPES = [['cadrage', 'Cadrage', 'Votre demande et vos choix'], ['plan', 'Plan', "L'architecte dessine les écrans et les fonctions"], ['construction', 'Construction', 'Le développeur fabrique le produit'], ['controle', 'Contrôle qualité', 'Un contrôleur indépendant teste et corrige'], ['livre', 'Livraison', 'Votre produit est prêt']];
@@ -393,19 +415,30 @@ async function fabriquer() {
     for (const q of qs) rep[q.q] = S.reponses[q.id] || ['Choisis pour moi'];
     S.cle = S.cle || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2, 10)); mem.set('atelier_q', S);
     const j = await appel({ action: 'construire', ordre: S.ordre, cadrage: S.cadrage, reponses: rep, cle: S.cle });
-    ID = j.id; mem.set('atelier_id', ID); mem.del('atelier_q'); history.replaceState(null, '', '#c=' + ID);
+    ID = j.id; mem.set('atelier_id', ID); mem.del('atelier_q'); mem.del('atelier_brouillon'); history.replaceState(null, '', '#c=' + ID);
     const mes = mem.get('atelier_mes') || []; if (!mes.includes(ID)) { mes.unshift(ID); mem.set('atelier_mes', mes.slice(0, 50)); }
     debut = Date.now(); suivre();
-  } catch (e) { fabriquer.lance = false; if (e.offre) { mem.set('atelier_q', S); const d = await appel({ action: 'droits' }).catch(() => null); offre(d?.droits); } else { vue('questions'); toast(e.message); } }
+  } catch (e) { fabriquer.lance = false; if (e.offre) { mem.set('atelier_q', S); const d = await appel({ action: 'droits' }).catch(() => null); offre(d?.droits); } else { vue('questions'); $('#limite').textContent = e.message; $('#limite').hidden = false; toast(e.message); } }
+}
+// Le journal du serveur est écrit pour l'atelier (Ko, notes internes, modèles) : le client le lit en langage courant.
+function enClair(t) {
+  t = String(t || ''); let m;
+  if ((m = t.match(/^Construction en cours : (\d+) Ko/))) return 'Le développeur écrit votre produit : ' + (Number(m[1]) * 1000).toLocaleString('fr-BE') + ' caractères déjà écrits.';
+  if (/^Produit construit/.test(t)) return 'Produit construit. Le contrôleur qualité le vérifie.';
+  if ((m = t.match(/^Contrôle n° (\d+) : .*?(\d+) correction/))) return 'Vérification n° ' + m[1] + ' : ' + (Number(m[2]) ? m[2] + ' correction(s) faite(s).' : 'rien à corriger.');
+  if (/^Adaptation du modèle|^Relecture illisible/.test(t)) return 'L\'atelier améliore encore votre produit avant de vous le montrer.';
+  return t;
 }
 function dessinerEtapes(etape, journal) {
   const ordre = ETAPES.map((e) => e[0]);
-  const k = etape === 'panne' ? -1 : ordre.indexOf(etape === 'retouche' ? 'livre' : etape);
   const derniers = {};
   for (const l of journal || []) derniers[l.etape] = l.texte;
+  // En panne, « rien n'est perdu » se voit : les étapes déjà réussies restent cochées, celle qui a calé reste désignée (sans roue).
+  const cale = etape === 'panne' ? Math.max(1, ...(journal || []).map((l) => ordre.indexOf(l.etape))) : -1;
+  const k = etape === 'panne' ? -1 : ordre.indexOf(etape === 'retouche' ? 'livre' : etape);
   $('#etapes').innerHTML = ETAPES.map(([id, t, d], n) => {
-    const cl = etape === 'livre' ? 'fait' : n < k ? 'fait' : n === k ? 'encours' : '';
-    const det = (n === k && derniers[id]) || d;
+    const cl = etape === 'livre' ? 'fait' : n < Math.max(k, cale) ? 'fait' : n === k ? 'encours' : '';
+    const det = (n === k && derniers[id] && enClair(derniers[id])) || d;
     return `<li class="${cl}"><span class="rond">${cl === 'fait' ? '✓' : ''}</span><div><b>${t}</b><span>${esc(det)}</span></div></li>`;
   }).join('');
   $('#panne').classList.toggle('on', etape === 'panne');
@@ -418,11 +451,23 @@ function suivre() {
     try {
       const j = await appel({ action: 'etat', id: ID });
       const c = j.chantier; dernier = c;
+      tic.rates = 0; $('#fab-reseau').hidden = true;
       if (!debut) debut = new Date(c.cree_le).getTime();
       $('#fab-titre').textContent = c.plan?.nom ? `L'atelier fabrique « ${c.plan.nom} »` : "L'atelier fabrique votre projet";
       if (c.etape === 'livre' || (c.etape === 'retouche' && c.nv > 0)) { clearInterval(suivi); await livrer(c); }
       else { vue('fab'); dessinerEtapes(c.etape, c.journal); }
-    } catch (e) { /* on réessaie au tour suivant */ }
+    } catch (e) {
+      if (e.statut === 404) { // projet supprimé ou lien erroné : on ne laisse pas tourner l'écran de fabrication sans fin
+        clearInterval(suivi); tic.occupe = false;
+        if (mem.get('atelier_id') === ID) mem.del('atelier_id');
+        ID = null; fabriquer.lance = false; history.replaceState(null, '', location.pathname);
+        if (!$('#ordre').value) $('#ordre').value = mem.get('atelier_brouillon') || '';
+        vue('ordre'); $('#err-ordre').textContent = 'Ce projet est introuvable : il a peut-être été supprimé. Vous pouvez en lancer un nouveau ici.';
+        return;
+      }
+      tic.rates = (tic.rates || 0) + 1; // sinon on réessaie au tour suivant, et on le dit au bout de 2 échecs de suite
+      if (tic.rates >= 2 && $('#v-fab').classList.contains('on')) $('#fab-reseau').hidden = false;
+    }
     tic.occupe = false;
   };
   tic(); suivi = setInterval(tic, 2500);
@@ -457,12 +502,13 @@ async function livrer(c) {
   const idees = ['Ajoute un mode sombre', 'Rends les couleurs plus vives', 'Ajoute une page « À propos »', 'Traduis aussi en anglais'];
   $('#idees').innerHTML = idees.map((t) => `<button>${esc(t)}</button>`).join('');
   $('#b-retouche').disabled = false; $('#consigne').disabled = false;
+  if (ADR_OUVERTE === ID && SLUG) montrerAdresse(); // une retouche ne referme pas l'adresse déjà affichée
   $('#garder').hidden = !!SESSION;
 }
-$('#idees').onclick = (e) => { if (e.target.tagName === 'BUTTON') { $('#consigne').value = e.target.textContent; $('#b-retouche').click(); } };
+$('#idees').onclick = (e) => { if (e.target.tagName === 'BUTTON' && !$('#b-retouche').disabled) { $('#consigne').value = e.target.textContent; $('#b-retouche').click(); } };
 $('#b-retouche').onclick = async () => {
   const consigne = $('#consigne').value.trim(); if (consigne.length < 3) return;
-  $('#b-retouche').disabled = true; $('#consigne').disabled = true;
+  $('#b-retouche').disabled = true; $('#consigne').disabled = true; document.querySelectorAll('#idees button').forEach((x) => { x.disabled = true; });
   $('#fil').insertAdjacentHTML('beforeend', `<div class="moi">${esc(consigne)}</div><div id="enretouche">L'atelier fait la retouche…</div>`); $('#fil').scrollTop = 1e6;
   try {
     const avant = (dernier?.journal || []).length;
@@ -470,14 +516,15 @@ $('#b-retouche').onclick = async () => {
     $('#consigne').value = '';
     const t0 = Date.now();
     const att = setInterval(async () => {
+      const er = $('#enretouche'); if (er) er.textContent = 'L\'atelier fait la retouche… ' + Math.round((Date.now() - t0) / 1000) + ' s';
       try {
         const j = await appel({ action: 'etat', id: ID }); const c = j.chantier; dernier = c;
         const l = c.journal[c.journal.length - 1];
         if (c.etape === 'livre' && c.journal.length > avant + 1) { clearInterval(att); await livrer(c); toast(/^Retouche faite/.test(l.texte) ? 'Retouche faite ✓' : 'Retouche non appliquée'); }
-        else if (Date.now() - t0 > 240000) { clearInterval(att); await livrer(c); }
+        else if (Date.now() - t0 > 240000) { clearInterval(att); await livrer(c); toast('La retouche prend plus de temps que prévu. Rechargez la page dans une minute pour la voir.'); }
       } catch {}
     }, 2500);
-  } catch (e) { toast(e.message); $('#b-retouche').disabled = false; $('#consigne').disabled = false; $('#enretouche')?.remove(); }
+  } catch (e) { toast(e.message); $('#b-retouche').disabled = false; $('#consigne').disabled = false; document.querySelectorAll('#idees button').forEach((x) => { x.disabled = false; }); $('#enretouche')?.remove(); }
 };
 $('#consigne').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#b-retouche').click(); });
 document.querySelector('.taille').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.taille button').forEach((x) => x.classList.toggle('on', x === b)); $('#cadre').classList.toggle('tel', b.dataset.t === 'tel'); };
@@ -487,19 +534,23 @@ $('#b-ouvrir').onclick = () => window.open(lienVoir(), '_blank');
 $('#b-lien').onclick = async () => { try { await navigator.clipboard.writeText(lienVoir()); toast('Lien copié'); } catch { toast(lienVoir()); } };
 // J1-01 (bus 296) : « Mettre en ligne » montre l'adresse <nom>.ineed.shopping (publiée par l'usine en tiré) avec un bouton Copier.
 const adresseEnLigne = () => 'https://' + SLUG + '.ineed.shopping';
-$('#b-enligne').onclick = () => { if (!SLUG) return toast("L'adresse se prépare, réessayez dans un instant."); $('#adr-lien').textContent = SLUG + '.ineed.shopping'; $('#adr-lien').href = adresseEnLigne(); $('#adr').hidden = false; $('#b-enligne').hidden = true; };
+let ADR_OUVERTE = null;
+const texteAdresse = () => { $('#adr').querySelector('p').textContent = PUBLIE ? 'Votre site est en ligne à cette adresse :' : 'Votre site est retiré du web. Cette adresse ne l\'affiche plus :'; };
+function montrerAdresse() { $('#adr-lien').textContent = SLUG + '.ineed.shopping'; $('#adr-lien').href = adresseEnLigne(); texteAdresse(); $('#b-partager').hidden = !navigator.share; $('#adr').hidden = false; $('#b-enligne').hidden = true; ADR_OUVERTE = ID; }
+$('#b-enligne').onclick = () => { if (!SLUG) return toast("L'adresse se prépare, réessayez dans un instant."); montrerAdresse(); };
+$('#b-partager').onclick = async () => { try { await navigator.share({ title: $('#l-titre').textContent || 'Mon site', url: adresseEnLigne() }); } catch {} };
 // J1-02 : retirer le site du web, ou le remettre en ligne
 let PUBLIE = true;
 $('#b-retirer').onclick = async () => {
   let j; try { j = await appel({ action: PUBLIE ? 'retirer' : 'remettre', id: ID }); } catch (e) { return toast((e && e.message) || "Action impossible pour le moment."); }
   if (!j || !j.ok) return toast((j && j.erreur) || "Action impossible pour le moment.");
   PUBLIE = j.publie; $('#b-retirer').textContent = PUBLIE ? 'Retirer du web' : 'Remettre en ligne';
-  $('#adr').querySelector('p').textContent = PUBLIE ? 'Votre site est en ligne à cette adresse :' : 'Votre site est retiré du web. Cette adresse ne l\'affiche plus :';
+  texteAdresse();
   toast(PUBLIE ? 'Site remis en ligne' : 'Site retiré du web');
 };
 $('#b-adr').onclick = async () => { try { await navigator.clipboard.writeText(adresseEnLigne()); toast('Adresse copiée'); } catch { toast(adresseEnLigne()); } };
 $('#b-dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([HTML], { type: 'text/html' })); a.download = ($('#l-titre').textContent || 'projet').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.html'; a.click(); };
-$('#nouveau').onclick = () => { mem.del('atelier_apres'); fabriquer.lance = false; clearInterval(suivi); ID = null; mem.del('atelier_id'); mem.del('atelier_q'); history.replaceState(null, '', location.pathname); $('#ordre').value = ''; vue('ordre'); };
+$('#nouveau').onclick = () => { mem.del('atelier_apres'); mem.del('atelier_brouillon'); $('#err-ordre').textContent = ''; $('#fab-reseau').hidden = true; fabriquer.lance = false; clearInterval(suivi); ID = null; mem.del('atelier_id'); mem.del('atelier_q'); history.replaceState(null, '', location.pathname); $('#ordre').value = ''; vue('ordre'); };
 
 /* ---------- compte, offre, mes projets ---------- */
 document.addEventListener('click', (e) => { if (e.target.closest('[data-google]')) connecter(mem.get('atelier_apres') || (ID ? { garder: ID } : null)); });
@@ -533,9 +584,13 @@ async function mesProjets() {
     $('#b-voir-offre')?.addEventListener('click', () => offre(d));
     $('#b-resil')?.addEventListener('click', async () => { try { await appel({ action: d.resiliation ? 'reprendre_abonnement' : 'resilier' }); toast(d.resiliation ? 'Abonnement repris' : 'Résilié : il reste actif jusqu’au ' + fin); mesProjets(); } catch (e) { toast(e.message); } });
     $('#p-liste').innerHTML = j.projets.length ? j.projets.map((p) => `<button data-id="${p.id}"><b>${esc(p.nom)}</b><span>${esc(p.ordre)}</span><span>${new Date(p.cree_le).toLocaleDateString('fr-BE')}${p.note ? ' · qualité ' + p.note + '/100' : ''}${p.etape !== 'livre' ? ' · en fabrication' : ''}</span></button>`).join('') : '<p class="vide">Aucun projet pour l’instant. Donnez votre premier ordre !</p>';
-  } catch (e) { $('#p-liste').innerHTML = `<p class="vide">${esc(e.message)}</p>`; }
+  } catch (e) {
+    if (e.statut === 401) { SESSION = null; mem.del('atelier_session'); majCompte(); vue('connexion'); $('#c-texte').textContent = 'Votre connexion a expiré. Reconnectez-vous : vos projets vous attendent.'; mem.set('atelier_apres', { projets: true }); return; }
+    $('#p-liste').innerHTML = `<p class="vide">${esc(e.message)}</p>`;
+  }
 }
-$('#p-liste').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; fabriquer.lance = false; clearInterval(suivi); ID = b.dataset.id; mem.set('atelier_id', ID); history.replaceState(null, '', '#c=' + ID); debut = 0; vue('fab'); dessinerEtapes('plan', []); suivre(); };
+$('#p-liste').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; fabriquer.lance = false; clearInterval(suivi); ID = b.dataset.id; mem.set('atelier_id', ID); history.replaceState(null, '', '#c=' + ID); debut = 0; ouvrirProjet(); };
+function ouvrirProjet() { vue('fab'); $('#fab-titre').textContent = 'Ouverture de votre projet…'; $('#chrono').textContent = ''; $('#etapes').innerHTML = ''; $('#panne').classList.remove('on'); suivre(); }
 $('#b-compte').onclick = mesProjets;
 function reprendreOrdre() {
   const q = mem.get('atelier_q');
@@ -621,9 +676,10 @@ async function retourAdresse() {
   retourAdresse();
   const h = (location.hash.match(/c=([0-9a-f-]{36})/i) || [])[1];
   ID = h || ID || mem.get('atelier_id');
-  if (ID) { vue('fab'); dessinerEtapes('plan', []); suivre(); return; }
+  if (ID) { ouvrirProjet(); return; }
   const q = mem.get('atelier_q');
-  if (q?.cadrage) { S = q; questions(); }
+  if (q?.cadrage) { S = q; $('#ordre').value = q.ordre || ''; questions(); return; }
+  const br = mem.get('atelier_brouillon'); if (typeof br === 'string' && br && !$('#ordre').value) $('#ordre').value = br;
 })();
 </script>
 </body>
